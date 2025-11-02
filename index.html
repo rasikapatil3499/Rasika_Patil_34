@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rasika Patil — Front-End & 3D Portfolio</title>
+  <meta name="description" content="Rasika Patil — Front-end developer & 3D web creator. Explore projects, blog, and download resume." />
+  <style>
+    :root{
+      --bg:#0b0f12;
+      --panel:#071018;
+      --muted:#9aa3ad;
+      --accent-c1:#00d4ff;
+      --accent-c2:#9b5cff;
+      --accent:#00d4ff;
+      --glass: rgba(255,255,255,0.03);
+      --card-shadow: 0 6px 24px rgba(0,0,0,0.6);
+      --radius: 14px;
+      --max-width:1200px;
+      --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#050607 140%);
+      color:#e6eef2;
+      font-family:var(--font-sans);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:48px 24px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .site{
+      width:100%;
+      max-width:var(--max-width);
+      background:transparent;
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:28px;
+    }
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+    .logo{
+      height:44px;
+      width:44px;
+      border-radius:10px;
+      background:linear-gradient(135deg,var(--accent-c1),var(--accent-c2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:#071018;
+      box-shadow:0 6px 18px rgba(0,0,0,0.6);
+    }
+    nav a{color:var(--muted); text-decoration:none; margin-left:18px; font-size:0.95rem}
+    nav a.cta{
+      background:linear-gradient(90deg,var(--accent-c1),var(--accent-c2));
+      color:#071018;
+      padding:8px 14px;
+      border-radius:10px;
+      font-weight:600;
+    }
+
+    /* HERO GRID */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 420px 1fr;
+      gap:28px;
+      align-items:center;
+      margin-bottom:40px;
+    }
+
+    /* left column */
+    .hero-left{
+      padding:36px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.00), rgba(255,255,255,0.00));
+      border-radius:var(--radius);
+    }
+    h1{
+      font-size:48px;
+      margin:0 0 8px 0;
+      letter-spacing:-0.02em;
+    }
+    .name{ background:linear-gradient(90deg,var(--accent-c1),var(--accent-c2)); -webkit-background-clip:text; color:transparent; font-weight:800; }
+    .subtitle{ color:var(--muted); font-size:1rem; margin-bottom:18px; }
+
+    .hero-ctas{ display:flex; gap:12px; margin-top:16px; }
+    .btn-primary{
+      background:linear-gradient(90deg,var(--accent-c1),var(--accent-c2));
+      border:none;
+      color:#071018;
+      padding:12px 18px;
+      border-radius:12px;
+      font-weight:700;
+      cursor:pointer;
+      text-decoration:none;
+    }
+    .btn-outline{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--muted);
+      padding:10px 16px;
+      border-radius:12px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    /* center portrait */
+    .hero-center{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      height:460px;
+      border-radius:16px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+      box-shadow:var(--card-shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .portrait{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transform-origin:center;
+      transition:transform .9s ease;
+      filter:contrast(.95) saturate(.95);
+    }
+    .hero-center:hover .portrait{ transform:scale(1.02); }
+
+    /* right column */
+    .hero-right{
+      padding:24px;
+      border-radius:var(--radius);
+      background:linear-gradient(180deg, rgba(255,255,255,0.00), rgba(255,255,255,0.00));
+    }
+    .expert-tag{ color:#ff8566; font-weight:700; font-size:0.95rem; margin-bottom:8px; }
+    .right-title{ font-size:20px; font-weight:700; margin-bottom:8px; color:#fff; }
+    .right-desc{ color:var(--muted); margin-bottom:14px; max-width:320px; }
+
+    .download-cv{
+      color:var(--accent-c2);
+      text-decoration:underline;
+      font-weight:600;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    /* Sections */
+    section.cards{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:18px;
+      margin-bottom:36px;
+    }
+    .card{
+      background:var(--panel);
+      padding:18px;
+      border-radius:12px;
+      box-shadow:var(--card-shadow);
+      min-height:110px;
+    }
+    .card h3{ margin:0 0 8px 0; font-size:1.05rem }
+    .tags{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px }
+    .tag{ font-size:0.78rem; padding:6px 9px; border-radius:8px; background:rgba(255,255,255,0.02); color:var(--muted) }
+
+    /* Blog list */
+    .blog-list{ display:grid; gap:12px }
+    .post{ display:flex; gap:12px; align-items:flex-start; }
+    .post .meta{ font-size:0.78rem; color:var(--muted); min-width:98px }
+    .post .title{ font-weight:700; color:#f3f7f9; margin-bottom:6px }
+    .post .excerpt{ color:var(--muted); font-size:0.95rem }
+
+    /* contact */
+    .contact-card{ display:flex; flex-direction:column; gap:10px }
+    input, textarea{
+      background:rgba(255,255,255,0.02);
+      border:1px solid rgba(255,255,255,0.04);
+      color:var(--muted);
+      padding:12px;
+      border-radius:10px;
+      font-size:0.95rem;
+      resize:vertical;
+    }
+    button[type="submit"]{ background:linear-gradient(90deg,var(--accent-c1),var(--accent-c2)); color:#071018; padding:12px 16px; border-radius:10px; border:none; font-weight:700; cursor:pointer; }
+
+    footer{
+      margin-top:30px;
+      padding-top:20px;
+      border-top:1px solid rgba(255,255,255,0.03);
+      color:var(--muted);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      font-size:0.92rem;
+    }
+
+    /* responsiveness */
+    @media (max-width: 1024px){
+      .hero{ grid-template-columns: 1fr; }
+      .hero-center{ order: -1; height:360px; margin-bottom:12px; }
+      nav{ display:none; }
+    }
+    @media (max-width:600px){
+      body{ padding:20px; }
+      h1{ font-size:36px }
+      .hero-center{ height:300px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site" role="main">
+    <header>
+      <div class="brand" aria-hidden="false">
+        <div class="logo">RP</div>
+        <div>
+          <div style="font-weight:700">Rasika Patil</div>
+          <div style="font-size:0.88rem;color:var(--muted)">Front-End Developer • 3D Web</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="/assets/Rasika-Patil-Resume-2025.pdf" download>Download Resume</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <!-- left -->
+      <div class="hero-left" aria-hidden="false">
+        <h1 id="hero-heading">Hi, I’m <span class="name">Rasika Patil</span></h1>
+        <div class="subtitle">Front-end developer & 3D web creator — I craft interactive UIs that blend motion, performance and accessible design.</div>
+
+        <div class="hero-ctas">
+          <a class="btn-primary" href="#work">View Work</a>
+          <a class="btn-outline" href="#contact">Hire Me →</a>
+        </div>
+
+        <div style="margin-top:14px;color:var(--muted);font-size:0.93rem;">
+          I specialize in React, Three.js, and responsive dark-theme experiences.
+        </div>
+      </div>
+
+      <!-- center portrait -->
+      <div class="hero-center" aria-hidden="false">
+        <!-- Replace the src with your portrait image or drop in a 3D canvas / iframe -->
+        <img class="portrait" src="/assets/portrait-placeholder.jpg" alt="Portrait of Rasika Patil — front-end developer and 3D creator" />
+        <!-- If you want a transparent PNG/3D background use <img src="...png" style="object-fit:contain"> or add a canvas -->
+      </div>
+
+      <!-- right details -->
+      <aside class="hero-right" aria-label="Intro and resume">
+        <div class="expert-tag">Expert on</div>
+        <div class="right-title">Based in [Your City] — Front-End & UI/UX</div>
+        <div class="right-desc">I build accessible, performant front-end experiences and integrate lightweight 3D scenes to add depth to product pages and portfolios.</div>
+
+        <a class="download-cv" href="/assets/Rasika-Patil-Resume-2025.pdf" download="Rasika-Patil-Resume-2025.pdf">
+          Download CV ⤓
+        </a>
+      </aside>
+    </section>
+
+    <!-- CONTENT CARDS -->
+    <section class="cards" id="work" aria-labelledby="work-heading">
+      <div class="card">
+        <h3 id="work-heading">Featured Projects</h3>
+        <div style="margin-top:10px;font-size:0.95rem;color:var(--muted)">
+          A selection of projects that combine UI, animation and interactive 3D.
+        </div>
+        <div class="tags" style="margin-top:14px">
+          <span class="tag">React</span>
+          <span class="tag">Three.js</span>
+          <span class="tag">Framer Motion</span>
+          <span class="tag">Tailwind</span>
+        </div>
+        <div style="margin-top:14px">
+          <strong>Project:</strong> 3D Hero Scene — <a href="#" style="color:var(--accent); text-decoration:underline">Live demo</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Skills & Tools</h3>
+        <div style="margin-top:8px;color:var(--muted)">
+          JavaScript · TypeScript · React · r3f · Three.js · Blender · Figma · Git · Vercel
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog -->
+    <section style="margin-bottom:28px" id="blog" aria-labelledby="blog-heading">
+      <h2 id="blog-heading" style="margin:0 0 12px 0">Blog</h2>
+      <div class="card blog-list" style="padding:14px;">
+        <div class="post">
+          <div class="meta">Aug 14, 2025</div>
+          <div>
+            <div class="title">Integrating a lightweight Three.js scene into React</div>
+            <div class="excerpt">Step-by-step guide using react-three-fiber and optimizations for dark themed portfolios.</div>
+          </div>
+        </div>
+
+        <div class="post">
+          <div class="meta">Jun 02, 2025</div>
+          <div>
+            <div class="title">Performance tips for dark themes</div>
+            <div class="excerpt">How to optimize images, fonts, and 3D assets for speed and battery-friendly dark UIs.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" aria-labelledby="contact-heading" style="margin-bottom:18px">
+      <h2 id="contact-heading" style="margin:0 0 12px 0">Contact</h2>
+      <div class="card contact-card" style="padding:16px;">
+        <form id="contactForm" onsubmit="return handleContact(event)">
+          <input id="name" name="name" type="text" placeholder="Your name" required />
+          <input id="email" name="email" type="email" placeholder="Email" required />
+          <textarea id="message" name="message" rows="5" placeholder="Message — tell me about your project" required></textarea>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <button type="submit">Let’s collaborate</button>
+            <div style="color:var(--muted);font-size:0.9rem">No tracking — PDF only</div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div style="display:flex;align-items:center;gap:12px">
+        <a href="#work" style="color:var(--muted);text-decoration:none">Work</a>
+        <a href="#blog" style="color:var(--muted);text-decoration:none">Blog</a>
+        <a href="/assets/Rasika-Patil-Resume-2025.pdf" style="color:var(--muted);text-decoration:none">Resume</a>
+      </div>
+      <div style="text-align:right">
+        <div>© <span id="year"></span> Rasika Patil</div>
+        <div style="font-size:0.82rem;color:var(--muted)">Built with HTML & CSS • 3D visuals by Rasika</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // contact handler (replace with real integration)
+    function handleContact(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      if(!name || !email || !msg){ alert('Please complete all fields.'); return false; }
+      // TODO: hook to server / form service (Formspree, Netlify Forms, etc.)
+      alert('Thanks, ' + name + '! Your message has been sent (demo).');
+      e.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
